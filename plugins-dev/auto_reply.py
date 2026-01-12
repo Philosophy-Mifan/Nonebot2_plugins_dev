@@ -1,3 +1,4 @@
+import random
 from doctest import debug
 
 from nonebot import on_message
@@ -29,7 +30,7 @@ async def handle_reply(bot: Bot, event: MessageEvent):
         reply_text = "今天是个晴朗的好天气！"
     elif user_msg in ["米饭是天才！"]:
         reply_text = "米饭是天才！"
-    elif user_msg in ["米饭是笨蛋！", "笨蛋", "米饭是笨蛋"]:
+    elif user_msg in ["米饭是笨蛋！", "笨蛋", "米饭是笨蛋", "笨蛋！"]:
         reply_text = "你才是笨蛋！"
     elif user_msg in ["早上好","早安"]:
         reply_text = "早上好master！祝你有元气满满的一天哦~~"
@@ -41,6 +42,11 @@ async def handle_reply(bot: Bot, event: MessageEvent):
         reply_text = "晚上好~终于结束了忙碌的一天，辛苦啦！"
     elif user_msg in ["晚安","睡觉"]:
         reply_text = "好梦！记得起来跟我说早安哦~"
+    elif user_msg in ["今天吃什么","中午吃什么","晚上吃什么","宵夜吃什么"]:
+        food_responses=[
+            random.choice(["米线","饺子","炒菜","疯狂星期四","烧烤","🍚"])
+        ]
+        reply_text = random.choice(food_responses)
     # 你可以在这里无限扩展你的关键词和回复...
 
     # 4. 如果判断需要回复，则执行发送
